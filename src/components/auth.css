@@ -1,0 +1,184 @@
+/* 登入 / 註冊 UI 樣式（Tailwind 為預編譯，故獨立撰寫） */
+.auth-bar {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  background: rgba(253, 230, 138, 0.85);
+  border: 2px solid #fbbf24;
+  border-radius: 9999px;
+  box-shadow: 0 4px 12px rgba(120, 53, 15, 0.15);
+  backdrop-filter: blur(4px);
+}
+
+.auth-status {
+  color: #78350f;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.auth-btn {
+  padding: 0.4rem 1rem;
+  border: 2px solid #d97706;
+  border-radius: 9999px;
+  background: #d97706;
+  color: #fff;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.auth-btn:hover:not(:disabled) {
+  background: #b45309;
+  border-color: #b45309;
+}
+.auth-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.auth-btn--outline {
+  background: transparent;
+  color: #b45309;
+}
+.auth-btn--outline:hover {
+  color: #fff;
+}
+
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.auth-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 1.75rem 1.5rem 1.25rem;
+  background: #fffbeb;
+  border: 2px solid #fbbf24;
+  border-radius: 1rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+.auth-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.75rem;
+  border: none;
+  background: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #92400e;
+  cursor: pointer;
+}
+
+.auth-tabs {
+  display: flex;
+  margin-bottom: 1.25rem;
+  border-bottom: 2px solid #fde68a;
+}
+.auth-tabs button {
+  flex: 1;
+  padding: 0.5rem;
+  border: none;
+  background: none;
+  color: #a16207;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-bottom: -2px;
+  border-bottom: 2px solid transparent;
+}
+.auth-tabs button.is-active {
+  color: #78350f;
+  font-weight: 600;
+  border-bottom-color: #d97706;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.auth-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  color: #78350f;
+  font-size: 0.875rem;
+}
+.auth-form input {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #fcd34d;
+  border-radius: 0.5rem;
+  background: #fff;
+  font-size: 0.95rem;
+  outline: none;
+}
+.auth-form input:focus {
+  border-color: #d97706;
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.2);
+}
+
+.auth-submit {
+  margin-top: 0.25rem;
+  padding: 0.6rem;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+}
+
+.auth-error {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+  border-radius: 0.5rem;
+  color: #b91c1c;
+  font-size: 0.85rem;
+}
+
+.auth-notice {
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.75rem;
+  background: #fef3c7;
+  border: 1px solid #fcd34d;
+  border-radius: 0.5rem;
+  color: #92400e;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.auth-hint {
+  margin: 0.75rem 0 0;
+  text-align: center;
+  color: #a16207;
+  font-size: 0.8rem;
+}
+.auth-link {
+  margin-left: 0.25rem;
+  border: none;
+  background: none;
+  color: #b45309;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: inherit;
+}
+
+/* 窄螢幕改為排在標題上方，避免遮住標題 */
+@media (max-width: 900px) {
+  .auth-bar {
+    position: static;
+    align-self: flex-end;
+    margin-bottom: 1.5rem;
+  }
+}
